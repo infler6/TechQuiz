@@ -2,71 +2,82 @@
 
 ## Product requirements document
 
-tech quiz 3 rounds
-round 1:-
-mcq basic quiz of 30 questions
+TechQuiz is a three-round team competition. Teams start with a basic multiple-choice quiz, advance to a timed technical puzzle semifinal, and finish with a live buzzer round.
 
-interface:-team name is used to access the quiz once they register with a team name, it should not let them switch tabs and have a timer so that if there are score ties based on time is how they will be evaluated
-Scoring: +4 for a correct answer, −1 for a wrong MCQ answer, 0 for no answer. Speed is used as a tie-break only.
-Remaining ties go to a sudden-death set.
-Top [12] teams move to the next round
+| Round | Format | Advancement |
+| --- | --- | --- |
+| [Round 1](#round-1--multiple-choice-quiz) | 30 basic multiple-choice questions | Top 12 teams advance to the semifinal |
+| [Round 2](#round-2--technical-puzzle-semifinal) | 20 sequential, auto-graded puzzles across eight technical domains | Six teams advance under the semifinal qualification rules |
+| [Round 3](#round-3--live-buzzer-final) | Live buzzer quiz with verbal answers | The final leaderboard tracks scores from all three rounds |
 
+## Round 1 — Multiple-choice quiz
 
-round 2:-
-for our Round 2 Semi-Final. Teams progress through 20 mixed puzzles in strict sequential order across 8 tech domains (Data Science, AI/ML, Cloud Computing, Cybersecurity, Blockchain, Quantum Computing, Animation & Gaming, Computer Applications). The first 6 teams to finish all 20 questions with 100% accuracy advance to the finals.
+### Team access and timing
 
-1. Authentication & Access
+- Teams register with a team name and use it to access the quiz.
+- The quiz interface must prevent teams from switching tabs during the round.
+- The quiz must include a timer. Completion speed is used only to break score ties.
 
-Team Code Login: Teams log in using a unique, pre-generated Team Code (no email/password sign-up friction).
+### Scoring and qualification
 
-Each team code should allow only one active session (or sync seamlessly if refreshed) so teams can't game the timer across multiple tabs.
+| Response | Points |
+| --- | ---: |
+| Correct | +4 |
+| Incorrect | −1 |
+| Unanswered | 0 |
 
-Admin can pre-load/generate team codes and team names via CSV or the admin panel.
+Rank teams by score, then by completion speed for tied scores. Use a sudden-death question set for any remaining ties. The top 12 teams advance to Round 2.
 
-2. Sequential Flow ("In Order Only")
+## Round 2 — Technical puzzle semifinal
 
-Strict Linear Progression: Teams start at Q1 and cannot view, jump to, or skip ahead to Q2 until Q1 is answered 
+Teams work through 20 mixed puzzles in strict sequential order. The eight technical domains are Data Science, AI/ML, Cloud Computing, Cybersecurity, Blockchain, Quantum Computing, Animation & Gaming, and Computer Applications.
 
-No Backtracking Needed: Once a question is cleared (+10 points locked in), the platform immediately advances to the next question.
+The first six teams to clear all 20 puzzles with 100% accuracy advance to the final. If fewer than six finish before time expires, use the fallback ranking below.
 
-(Note for dev: confirm if we want unlimited retries on a wrong attempt—with a brief 2–3 second cooldown to prevent brute-forcing—so teams can actually hit 100% accuracy to unlock the next question.)
+### Authentication and access
 
-Progress Indicator: Show a simple progress bar (e.g., Question 7 of 20) and current score (60 / 200).
+- Teams sign in with a unique, pre-generated team code, without email or password registration.
+- Each code should allow only one active session, or sync seamlessly on refresh, so teams cannot manipulate the timer across multiple tabs.
+- Admins can preload or generate team codes and team names through CSV or the admin panel.
 
-3. Auto-Graded Puzzle Types
-Every question must be 100% auto-graded on submission. Support these question components:
+### Sequential progression
 
-Text / Anagram Input: Single-line text box. Grading must be case-insensitive, trim leading/trailing spaces, normalize extra internal spaces, and support an array of accepted answer aliases per question. Include optional format hints (e.g., _ _ _ _ _ or letter counts).
+- Teams start at Q1. They cannot view, jump to, or skip forward to the next question until they clear the current one.
+- Clearing a question locks in 10 points and immediately advances the team. The flow requires no backtracking.
+- Show a progress bar and current score, such as **Question 7 of 20** and **60 / 200**.
 
-Interactive Crossword / Word Grid: A grid widget where teams type letters directly into cells; auto-checks against the solution matrix.
+### Auto-graded puzzle types
 
-Find-the-Error (Auto-Graded): Either clickable flawed line/code blocks (single/multi-select) or MCQ/dropdowns so there is zero manual text grading.
+Every question must be graded automatically on submission.
 
-Standard MCQ / Match-the-Pair: For rapid logic or visual clues (supporting optional images/code snippets in the prompt).
+| Puzzle type | Requirements |
+| --- | --- |
+| Text or anagram input | Provide a single-line input. Grade case-insensitively, trim leading and trailing spaces, normalize extra internal spaces, and support multiple accepted answer aliases per question. Allow optional format hints such as `_ _ _ _ _` or letter counts. |
+| Interactive crossword or word grid | Let teams enter letters directly into grid cells and check their entries automatically against a solution matrix. |
+| Find the error | Support clickable flawed lines or code blocks with single or multiple selection, or use multiple-choice questions or dropdowns. All options must support automatic grading. |
+| Standard multiple-choice or match-the-pair | Support rapid logic questions and visual clues, with optional images or code snippets in the prompt. |
 
-4. Timer, Scoring & Ranking Logic
+### Timer, scoring, and qualification
 
-Server-Side Timer: Enforce the round countdown on the backend (not just the browser) so refreshing or tampering with the client clock cannot reset time. Auto-lock all submissions when time expires.
+- Enforce the countdown on the server so a refresh or client clock change cannot reset it. Automatically lock submissions when time expires.
+- Award 10 points per cleared question, up to 200 points.
+- Record exact server timestamps for the round start, each question cleared, and final completion when Q20 is cleared.
+- Automatically qualify the first six teams to reach 20/20, ordered by earliest Q20 completion timestamp.
+- If fewer than six teams finish in time, fill the remaining slots by ranking unfinished teams by total score in descending order, then by the earliest timestamp of their last cleared question.
 
-Scoring: +10 points per cleared question (max 200 points).
+### Admin controls and progress recovery
 
-Timestamp Tracking: Record exact server timestamps for round start, each question cleared, and final completion (Q20 cleared).
+- Show organizers a live leaderboard with team name, team code, current question (X/20), score, status (**In Progress**, **Completed**, or **Timed Out**), and completion timestamps.
+- Provide a **Start Round** control so all teams can start together or gain access at the scheduled time. Provide a **Pause / Extend Time** override and CSV export of final results.
+- Save each cleared question to the database immediately. After a refresh or network drop, return the team to the exact question it was on.
 
-Automatic Leaderboard / Qualification Logic:
+### Open requirement — Attempts per question
 
-Flag the first 6 teams to reach 20/20 (200 points) sorted by earliest Q20 completion timestamp.
+Confirm whether a wrong answer should allow unlimited retries with a brief 2–3 second cooldown to prevent brute-forcing and let teams reach 100% accuracy, or whether each question should allow only two attempts.
 
-Fallback if fewer than 6 teams finish before time runs out: rank remaining teams by total score (descending), then by earliest timestamp of their last cleared question (ascending).
+## Round 3 — Live buzzer final
 
-5. Admin Dashboard & Resilience
-
-Live Leaderboard View: Real-time view for organizers showing team name, team code, current question (X/20), score, status (In Progress / Completed / Timed Out), and completion timestamps.
-
-Global Controls: A "Start Round" trigger (so all teams start together or unlock at the scheduled time), a "Pause / Extend Time" override if needed, and a CSV export of final results.
-
-Persistence: Save every cleared question to the database immediately so a network drop or page refresh drops the team right back onto the exact question they were on.
-
-since the round is in order only and 100% auto-graded - can we have it allow them only 2 attempts at each question?
-
-round 3:-
-buzzer quiz where they have to verbally answer in a meeting/call which has a buzzer feature with order queue of who pressed the buzzer first. Host should be able to control the presented view for the participants(slides containing the question/answer/clues, if any) , and a final leader board that keeps track of all team scores right from the first round.
+- Teams answer verbally in a live meeting or call.
+- The buzzer must show a queue ordered by who buzzed first.
+- The host controls the participants’ presented view, including slides with questions, answers, and any clues.
+- The final leaderboard tracks all teams’ scores starting from Round 1.
