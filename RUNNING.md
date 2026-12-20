@@ -1,0 +1,13 @@
+# TechQuiz prototype
+
+Run `npm install`, then `npm run dev`. Open http://localhost:3000. Use code **TQ01** for Byte Force or TQ02–TQ16 for another sample team.
+
+`npm run build` creates the production build. `npm start` serves it. `npm run check` checks TypeScript.
+
+The homepage links to team entry, rules, standings, organizer dashboard and host view. Presenter shortcuts on internal screens demonstrate qualification, successful/failed puzzles, completion and timeout. Reset demo restores the original fixtures. Progress persists in browser local storage.
+
+The application uses Next.js App Router, TypeScript, Tailwind CSS, a shadcn-style Radix/CVA Button component, and Lucide icons. Shared state is in `src/state`, quiz content in `src/data`, scoring in `src/logic`, and provisional settings in `src/config/demoRules.ts`. Route rendering lives in `src/components/Experience.tsx`, served by the App Router catch-all page, including aliases for both route conventions in the supplied documents.
+
+This is a local frontend simulation. Timers, entry codes, scores and buzzer ordering are browser state. Demo assumptions are 15-minute rounds, two attempts per puzzle, a three-second cooldown, no puzzle penalty, +10/−5 buzzer scoring and cumulative final totals. These are configurable prototype choices pending competition approval.
+
+To deploy when ready, push this project to your GitHub repository, import it into Vercel with the Next.js preset, and use the default build command. No environment variables are required. Verify the public link on desktop and mobile before sharing. Deployment has not been performed.
