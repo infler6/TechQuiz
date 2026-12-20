@@ -1,2 +1,3 @@
 import { Experience } from '@/components/Experience';
-export default function Page() { return <Experience/>; }
+import { DemoAuth } from '@/components/DemoAuth';
+export default function Page() { return <DemoAuth><Experience/></DemoAuth>; }

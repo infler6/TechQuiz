@@ -1,5 +1,7 @@
 # TechQuiz prototype
 
+Organizer demo login is at `/admin/login` or `/host/login`. Use username `admin` or `host` and password `techquiz-demo`. Both fake accounts share organizer privileges. The demo gate covers `/admin`, `/admin/*`, `/host`, `/host/*`, and `/round-3/host`. Login pages remain accessible. Presenter shortcuts and demo reset require the organizer session. Logout clears the session in this tab. This client-side session is a demonstration and does not provide production authentication.
+
 Run `npm install`, then `npm run dev`. Open http://localhost:3000. Use code **TQ01** for Byte Force or TQ02–TQ16 for another sample team.
 
 `npm run build` creates the production build. `npm start` serves it. `npm run check` checks TypeScript.
