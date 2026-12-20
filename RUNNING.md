@@ -1,5 +1,7 @@
 # TechQuiz prototype
 
+Overall and Round 2 standings (`/leaderboard` and `/round-2/leaderboard`) also require organizer login. Participant result screens show only the selected team's row. The demo auth provider lives in the shared layout so login and logout use the same session state across navigation.
+
 Organizer demo login is at `/admin/login` or `/host/login`. Use username `admin` or `host` and password `techquiz-demo`. Both fake accounts share organizer privileges. The demo gate covers `/admin`, `/admin/*`, `/host`, `/host/*`, and `/round-3/host`. Login pages remain accessible. Presenter shortcuts and demo reset require the organizer session. Logout clears the session in this tab. This client-side session is a demonstration and does not provide production authentication.
 
 Run `npm install`, then `npm run dev`. Open http://localhost:3000. Use code **TQ01** for Byte Force or TQ02–TQ16 for another sample team.

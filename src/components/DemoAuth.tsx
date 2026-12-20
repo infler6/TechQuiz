@@ -8,7 +8,7 @@ const AuthContext = createContext(false);
 export function useDemoAdmin() { return useContext(AuthContext); }
 
 function protectedRoute(path: string) {
-  return path === '/admin' || path.startsWith('/admin/') || path === '/host' || path.startsWith('/host/') || path === '/round-3/host';
+  return ['/admin', '/host', '/round-3/host', '/leaderboard', '/round-2/leaderboard'].some(route => path === route || path.startsWith(`${route}/`));
 }
 
 export function DemoAuth({ children }: { children: ReactNode }) {
@@ -48,7 +48,7 @@ export function DemoAuth({ children }: { children: ReactNode }) {
         setError('');
         setPassword('');
         const next = new URLSearchParams(window.location.search).get('next');
-        const destination = next && ['/admin', '/host', '/round-3/host'].includes(next) ? next : username.trim().toLowerCase() === 'host' ? '/round-3/host' : '/admin';
+        const destination = next && ['/admin', '/host', '/round-3/host', '/leaderboard', '/round-2/leaderboard'].includes(next) ? next : username.trim().toLowerCase() === 'host' ? '/round-3/host' : '/admin';
         router.replace(destination);
       }}>
         <label htmlFor="admin-username">Username</label>
