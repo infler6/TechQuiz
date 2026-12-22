@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { Button } from './ui/button';
+import { ThemeToggle } from './ThemeToggle';
 
 const AuthContext = createContext(false);
 export function useDemoAdmin() { return useContext(AuthContext); }
@@ -33,7 +34,7 @@ export function DemoAuth({ children }: { children: ReactNode }) {
   }, [ready, authenticated, path, loginPage, router]);
 
   if (!ready) return <main className="panel">Loading demo session…</main>;
-  if (loginPage) return <main className="narrow">
+  if (loginPage) return <><div className="login-theme"><ThemeToggle /></div><main className="narrow">
     <div className="page-heading"><span className="eyebrow">ORGANIZER ACCESS</span><h1>Welcome back.</h1><p>Sign in to manage the quiz and host the final.</p></div>
     <section className="panel">
       <span className="badge">Prototype / simulated authentication</span>
@@ -62,7 +63,7 @@ export function DemoAuth({ children }: { children: ReactNode }) {
       <p>Both accounts share organizer access. This browser-only login simulates access and is unsuitable for protecting a real competition.</p>
       <a href="/">Return to participant home</a>
     </section>
-  </main>;
+  </main></>;
   if (protectedRoute(path) && !authenticated) return <main className="panel">Opening organizer login…</main>;
   return <AuthContext.Provider value={authenticated}>
     {authenticated && <div className="auth-bar"><span>Demo organizer session</span><Button variant="outline" onClick={() => {
